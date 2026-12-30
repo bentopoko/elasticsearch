@@ -11,6 +11,6 @@ load_dotenv()
 es = Elasticsearch(hosts = "https://elastic:" + os.getenv("ELASTIC_PASSWORD") + "@localhost:9200",
                    ca_certs="./ca/ca.crt")
 
-with open('EmployerReviews.csv', encoding='utf-8') as f:
+with open('cars.csv', encoding='utf-8') as f:
     reader = csv.DictReader(f)
-    helpers.bulk(es, reader, index='reviews')
+    helpers.bulk(es, reader, index='cars')
